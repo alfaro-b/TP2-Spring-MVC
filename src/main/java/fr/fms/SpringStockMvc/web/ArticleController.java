@@ -6,6 +6,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -82,6 +83,33 @@ public class ArticleController {
         // Conservation de la pagination et du mot-clé
         redirectAttributes.addAttribute("page", page);
         redirectAttributes.addAttribute("keyword", keyword);
+        // Redirection vers la liste des articles actualisée
+        return "redirect:/index";
+    }
+
+    /**
+     * Affiche le formulaire de création d'un nouvel article.
+     *
+     * @param model modèle permettant de transmettre les données à la vue
+     * @return nom de la vue contenant le formulaire
+     */
+    @GetMapping("/article")
+    public String article(Model model) {
+        // Création d'un article vide pour initialiser le formulaire
+        model.addAttribute("article", new Article());
+        return "article";
+    }
+
+    /**
+     * Enregistre un article à partir des données saisies dans le formulaire.
+     *
+     * @param article article contenant les données saisies par l'utilisateur
+     * @return redirection vers la liste des articles
+     */
+    @PostMapping("/save")
+    public String saveArticle(@ModelAttribute("article") Article article) {
+        // Enregistrement de l'article depuis la couche service
+        articleService.saveArticle(article);
         // Redirection vers la liste des articles actualisée
         return "redirect:/index";
     }

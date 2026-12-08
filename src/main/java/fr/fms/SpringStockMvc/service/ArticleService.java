@@ -75,5 +75,14 @@ public class ArticleService {
         articleRepository.deleteById(id);
     }
 
+    /**
+     * Enregistre un article en base de données.
+     *
+     * @param article article à enregistrer
+     */
+    public void saveArticle(Article article) {
+        articleRepository.save(article);
+    }
+
 }
 
