@@ -53,5 +53,18 @@ public class ArticleService {
         return articleRepository.findAll(PageRequest.of(page, size, Sort.by("id")));
     }
 
+    /**
+     * Recherche les articles par mot-clé avec pagination et tri par identifiant dans l'ordre croissant.
+     *
+     * @param keyword mot-clé recherché dans le nom des articles
+     * @param page numéro de la page, à partir de 0
+     * @param size nombre d'articles par page
+     * @return page contenant les articles correspondant à la recherche
+     */
+    public Page<Article> searchArticles(String keyword, int page, int size) {
+        return articleRepository.findByNameContains(
+                keyword, PageRequest.of(page, size, Sort.by("id")));
+    }
+
 }
 

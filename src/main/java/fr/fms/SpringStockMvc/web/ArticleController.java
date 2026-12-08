@@ -33,20 +33,26 @@ public class ArticleController {
     // ==================== METHODES ====================
 
     /**
-     * Récupère une page d'articles et transmet les données à la vue.
+     * Recherche les articles par mot-clé et transmet les résultats paginés à la vue.
      *
      * @param model modèle permettant de transmettre les données à la vue
      * @param page numéro de la page demandée, à partir de 0
+     * @param keyword mot-clé recherché dans le nom des articles
      * @return nom de la vue à afficher
      */
     @GetMapping("/index")
-    public String index(Model model, @RequestParam(name="page", defaultValue = "0")int page) {
+    public String index(Model model,
+                        @RequestParam(name="page", defaultValue = "0") int page,
+                        @RequestParam(name="keyword", defaultValue = "") String keyword) {
 
-        // Récupération de 5 articles par page depuis la couche service
-        Page<Article> articles = articleService.getArticlesByPage(page, 5);
+        // Recherche des articles avec pagination
+        Page<Article> articles = articleService.searchArticles(keyword, page, 5);
 
-        // Transmission de la page d'articles au modèle
+        // Transmission des résultats de la recherche à la vue
         model.addAttribute("listArticle", articles);
+
+        // Conservation du mot-clé utilisé pour la recherche
+        model.addAttribute("keyword", keyword);
 
         // Retour du nom de la vue Thymeleaf
         return "articles";
