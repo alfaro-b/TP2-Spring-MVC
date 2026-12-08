@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Chargement de la feuille de style Bootstrap -->
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+
+    <title>SpringShop</title>
+</head>
+<body>
+
+<!-- Barre de navigation commune -->
+<nav class="navbar bg-body-tertiary">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/index}">
+            SpringShop
+        </a>
+
+        <div class="navbar-nav flex-row gap-3">
+            <a class="nav-link" th:href="@{/index}">
+                Accueil
+            </a>
+            <a class="nav-link" th:href="@{/article}">
+                Ajouter un article
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- Emplacement du contenu spécifique à chaque page -->
+<main class="container mt-4" layout:fragment="content">
+</main>
+
+<!-- Pied de page commun -->
+<footer class="container mt-4 text-secondary">
+    SpringShop - FMS Academy
+</footer>
+
+</body>
+</html>
