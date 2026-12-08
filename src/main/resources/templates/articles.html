@@ -39,6 +39,7 @@
                             <th>Nom</th>
                             <th>Marque</th>
                             <th>Prix</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -49,6 +50,16 @@
                             <td th:text="${article.name}"></td>
                             <td th:text="${article.brand}"></td>
                             <td th:text="${article.price}"></td>
+                            <td>
+                                <!-- Formulaire de suppression de l'article -->
+                                <form th:action="@{/delete}" method="post">
+                                    <!-- Paramètres transmis au contrôleur -->
+                                    <input type="hidden" name="id" th:value="${article.id}">
+                                    <input type="hidden" name="page" th:value="${listArticle.number}">
+                                    <input type="hidden" name="keyword" th:value="${keyword}">
+                                    <button type="submit" class="btn btn-danger">Supprimer</button>
+                                </form>
+                            </td>
                         </tr>
                     </tbody>
                 </table>

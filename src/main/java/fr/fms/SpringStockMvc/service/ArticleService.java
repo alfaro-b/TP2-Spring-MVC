@@ -66,5 +66,14 @@ public class ArticleService {
                 keyword, PageRequest.of(page, size, Sort.by("id")));
     }
 
+    /**
+     * Supprime un article de la base de données à partir de son identifiant.
+     *
+     * @param id identifiant de l'article à supprimer
+     */
+    public void deleteArticle(Long id) {
+        articleRepository.deleteById(id);
+    }
+
 }
 

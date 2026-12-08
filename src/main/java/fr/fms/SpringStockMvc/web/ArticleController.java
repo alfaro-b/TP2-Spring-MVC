@@ -6,7 +6,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 
 /**
@@ -56,5 +58,31 @@ public class ArticleController {
 
         // Retour du nom de la vue Thymeleaf
         return "articles";
+    }
+
+    /**
+     * Supprime un article à partir de son identifiant et redirige vers la liste en conservant la pagination
+     * et le mot-clé recherché.
+     *
+     * @param id identifiant de l'article à supprimer
+     * @param page numéro de la page actuelle
+     * @param keyword mot-clé utilisé pour la recherche
+     * @param redirectAttributes attributs transmis lors de la redirection
+     * @return redirection vers la liste des articles
+     */
+    @PostMapping("/delete")
+    public String deleteArticle(
+            @RequestParam("id") Long id,
+            @RequestParam(name = "page", defaultValue = "0") int page,
+            @RequestParam(name="keyword", defaultValue = "") String keyword,
+            RedirectAttributes redirectAttributes
+    ) {
+        // Suppression de l'article depuis la couche service
+        articleService.deleteArticle(id);
+        // Conservation de la pagination et du mot-clé
+        redirectAttributes.addAttribute("page", page);
+        redirectAttributes.addAttribute("keyword", keyword);
+        // Redirection vers la liste des articles actualisée
+        return "redirect:/index";
     }
 }
