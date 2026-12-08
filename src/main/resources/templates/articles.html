@@ -23,16 +23,31 @@
                         </tr>
                     </thead>
                     <tbody>
-                    <!-- Parcours de la liste des articles transmise par le contrôleur -->
-                    <tr th:each="article : ${listArticle}">
-                        <!-- Affichage des propriétés de chaque article -->
-                        <td th:text="${article.id}"></td>
+                        <!-- Parcours de la liste des articles transmise par le contrôleur -->
+                        <tr th:each="article : ${listArticle.content}">
+                            <!-- Affichage des propriétés de chaque article -->
+                            <td th:text="${article.id}"></td>
                             <td th:text="${article.name}"></td>
                             <td th:text="${article.brand}"></td>
                             <td th:text="${article.price}"></td>
                         </tr>
                     </tbody>
                 </table>
+                <!-- Affichage de la pagination uniquement si des pages existent -->
+                <nav th:if="${listArticle.totalPages > 0}">
+                    <ul class="pagination">
+                        <!-- Génération d'un lien pour chaque page -->
+                        <li class="page-item"
+                            th:each="i : ${#numbers.sequence(0, listArticle.totalPages - 1)}"
+                            th:classappend="${i == listArticle.number} ? 'active' : ''">
+                            <!-- Lien vers la page correspondante -->
+                            <a class="page-link"
+                                th:href="@{/index(page=${i})}"
+                                th:text="${i+1}">
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
             </div>
         </div>
     </div>

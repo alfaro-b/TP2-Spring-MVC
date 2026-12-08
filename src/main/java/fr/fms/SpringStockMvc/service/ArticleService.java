@@ -2,6 +2,9 @@ package fr.fms.SpringStockMvc.service;
 
 import fr.fms.SpringStockMvc.dao.ArticleRepository;
 import fr.fms.SpringStockMvc.entities.Article;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -37,6 +40,17 @@ public class ArticleService {
      */
     public List<Article> getAllArticles() {
         return articleRepository.findAll();
+    }
+
+    /**
+     * Récupère les articles de manière paginée, triés par identifiant dans l'ordre croissant.
+     *
+     * @param page numéro de la page, à partir de 0
+     * @param size nombre d'articles par page
+     * @return page contenant les articles et les informations de pagination
+     */
+    public Page<Article> getArticlesByPage(int page, int size) {
+        return articleRepository.findAll(PageRequest.of(page, size, Sort.by("id")));
     }
 
 }
