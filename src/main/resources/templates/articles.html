@@ -1,10 +1,29 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Nos articles</title>
+    <title>Mes articles</title>
 </head>
 <body>
-    Tout va bien jusqu'ici :)
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Marque</th>
+                <th>Prix</th>
+            </tr>
+        </thead>
+        <tbody>
+        <!-- Parcours de la liste des articles transmise par le contrôleur -->
+        <tr th:each="article : ${listArticle}">
+            <!-- Affichage des propriétés de chaque article -->
+            <td th:text="${article.id}"></td>
+                <td th:text="${article.name}"></td>
+                <td th:text="${article.brand}"></td>
+                <td th:text="${article.price}"></td>
+            </tr>
+        </tbody>
+    </table>
 </body>
 </html>

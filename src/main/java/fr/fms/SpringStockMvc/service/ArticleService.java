@@ -1,0 +1,43 @@
+package fr.fms.SpringStockMvc.service;
+
+import fr.fms.SpringStockMvc.dao.ArticleRepository;
+import fr.fms.SpringStockMvc.entities.Article;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+/**
+ * Service contenant les traitements métier liés aux articles.
+ * Assure le lien entre le contrôleur et la couche d'accès aux données.
+ */
+@Service
+public class ArticleService {
+
+    // ==================== ATTRIBUTS ====================
+
+    private final ArticleRepository articleRepository;
+
+    // ================== CONSTRUCTEUR ==================
+
+    /**
+     * Injection du repository par le constructeur.
+     *
+     * @param articleRepository repository des articles
+     */
+    public ArticleService(ArticleRepository articleRepository) {
+        this.articleRepository = articleRepository;
+    }
+
+    // ===================== MÉTHODES =====================
+
+    /**
+     * Récupère tous les articles enregistrés en base.
+     *
+     * @return liste de tous les articles
+     */
+    public List<Article> getAllArticles() {
+        return articleRepository.findAll();
+    }
+
+}
+
