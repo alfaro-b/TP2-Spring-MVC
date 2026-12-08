@@ -21,7 +21,8 @@
                    Nom
                </label>
                 <!-- Liaison du champ de saisie à la propriété name de l'objet Article -->
-                <input type="text" class="form-control" th:field="*{name}">
+                <input type="text" class="form-control" th:field="*{name}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{name}"> </div>
             </div>
             <div class="mb-3">
                 <label for="brand" class="form-label">

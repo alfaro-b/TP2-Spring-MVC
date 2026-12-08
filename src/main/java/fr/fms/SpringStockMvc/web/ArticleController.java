@@ -2,9 +2,11 @@ package fr.fms.SpringStockMvc.web;
 
 import fr.fms.SpringStockMvc.entities.Article;
 import fr.fms.SpringStockMvc.service.ArticleService;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -101,13 +103,19 @@ public class ArticleController {
     }
 
     /**
-     * Enregistre un article à partir des données saisies dans le formulaire.
+     * Vérifie les données saisies dans le formulaire et enregistre
+     * l'article si elles sont valides.
      *
      * @param article article contenant les données saisies par l'utilisateur
-     * @return redirection vers la liste des articles
+     * @param bindingResult résultat de la liaison et de la validation des données
+     * @return formulaire en cas d'erreur ou redirection vers la liste des articles
      */
     @PostMapping("/save")
-    public String saveArticle(@ModelAttribute("article") Article article) {
+    public String saveArticle(@ModelAttribute("article") @Valid Article article, BindingResult bindingResult) {
+        // Retour au formulaire si les données saisies sont invalides
+        if(bindingResult.hasErrors()) {
+            return "article";
+        }
         // Enregistrement de l'article depuis la couche service
         articleService.saveArticle(article);
         // Redirection vers la liste des articles actualisée
