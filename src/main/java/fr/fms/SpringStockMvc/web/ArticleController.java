@@ -83,6 +83,7 @@ public class ArticleController {
      * @param id identifiant de l'article à supprimer
      * @param page numéro de la page actuelle
      * @param keyword mot-clé utilisé pour la recherche
+     * @param categoryId identifiant de la catégorie (null si aucun filtre)
      * @param redirectAttributes attributs transmis lors de la redirection
      * @return redirection vers la liste des articles
      */
@@ -91,13 +92,15 @@ public class ArticleController {
             @RequestParam("id") Long id,
             @RequestParam(name = "page", defaultValue = "0") int page,
             @RequestParam(name="keyword", defaultValue = "") String keyword,
+            @RequestParam(name = "categoryId", required = false) Long categoryId,
             RedirectAttributes redirectAttributes
     ) {
         // Suppression de l'article depuis la couche service
         articleService.deleteArticle(id);
-        // Conservation de la pagination et du mot-clé
+        // Conservation de la pagination, du mot-clé et de la catégorie
         redirectAttributes.addAttribute("page", page);
         redirectAttributes.addAttribute("keyword", keyword);
+        redirectAttributes.addAttribute("categoryId", categoryId);
         // Redirection vers la liste des articles actualisée
         return "redirect:/index";
     }
