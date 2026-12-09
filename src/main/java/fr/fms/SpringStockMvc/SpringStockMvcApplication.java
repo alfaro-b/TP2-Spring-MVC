@@ -1,7 +1,9 @@
 package fr.fms.SpringStockMvc;
 
 import fr.fms.SpringStockMvc.dao.ArticleRepository;
+import fr.fms.SpringStockMvc.dao.CategoryRepository;
 import fr.fms.SpringStockMvc.entities.Article;
+import fr.fms.SpringStockMvc.entities.Category;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -17,17 +19,20 @@ public class SpringStockMvcApplication implements CommandLineRunner {
 	// ==================== ATTRIBUTS ====================
 
 	private final ArticleRepository articleRepository;
+	private final CategoryRepository categoryRepository;
 
 	// ==================== CONSTRUCTEUR ====================
 
 	/**
-	 * Initialise l'application avec le repository des articles.
+	 * Initialise l'application avec les repositories des articles et des catégories.
 	 * L'injection de dépendance est réalisée automatiquement par Spring.
 	 *
 	 * @param articleRepository repository permettant l'accès aux articles
+	 * @param categoryRepository repository permettant l'accès aux catégories
 	 */
-	public SpringStockMvcApplication(ArticleRepository articleRepository) {
+	public SpringStockMvcApplication(ArticleRepository articleRepository, CategoryRepository categoryRepository) {
 		this.articleRepository = articleRepository;
+		this.categoryRepository = categoryRepository;
 	}
 
 	// ==================== POINT D'ENTRÉE ====================
@@ -46,7 +51,7 @@ public class SpringStockMvcApplication implements CommandLineRunner {
 
 	/**
 	 * Méthode exécutée automatiquement au démarrage de l'application grâce à l'interface CommandLineRunner.
-	 * Permet d'insérer et de consulter des articles de test.
+	 * Permet d'insérer et de consulter des données de test (articles et catégories).
 	 *
 	 * @param args arguments passés en ligne de commande
 	 */
@@ -76,5 +81,19 @@ public class SpringStockMvcApplication implements CommandLineRunner {
 
 		// Récupération et affichage de tous les articles en console
 		articleRepository.findAll().forEach(System.out::println);
+
+
+		// Création et enregistrement des catégories
+		Category smartphones = categoryRepository.save(
+				new Category(null, "Smartphones"));
+
+		Category tablets = categoryRepository.save(
+				new Category(null, "Tablettes"));
+
+		Category computers = categoryRepository.save(
+				new Category(null, "Ordinateurs"));
+
+		// Affichage des catégories enregistrées
+		categoryRepository.findAll().forEach(System.out::println);
 	}
 }
