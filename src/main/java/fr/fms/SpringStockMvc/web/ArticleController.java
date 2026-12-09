@@ -2,6 +2,7 @@ package fr.fms.SpringStockMvc.web;
 
 import fr.fms.SpringStockMvc.entities.Article;
 import fr.fms.SpringStockMvc.service.ArticleService;
+import fr.fms.SpringStockMvc.service.CategoryService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
@@ -23,41 +24,53 @@ public class ArticleController {
     // ==================== ATTRIBUTS ====================
 
     private final ArticleService articleService;
+    private final CategoryService categoryService;
 
     // ==================== CONSTRUCTEUR ====================
 
     /**
-     * Injection du service des articles par le constructeur.
+     * Injection des services des articles et des catégories par le constructeur.
      *
      * @param articleService service de gestion des articles
+     * @param categoryService service de gestion des catégories
      */
-    public ArticleController(ArticleService articleService) {
+    public ArticleController(ArticleService articleService, CategoryService categoryService) {
         this.articleService = articleService;
+        this.categoryService = categoryService;
     }
 
     // ==================== METHODES ====================
 
     /**
-     * Recherche les articles par mot-clé et transmet les résultats paginés à la vue.
+     * Recherche les articles par mot-clé et éventuellement par catégorie,
+     * puis transmet les résultats paginés et les catégories à la vue.
      *
      * @param model modèle permettant de transmettre les données à la vue
      * @param page numéro de la page demandée, à partir de 0
      * @param keyword mot-clé recherché dans le nom des articles
+     * @param categoryId identifiant de la catégorie (null si aucun filtre)
      * @return nom de la vue à afficher
      */
     @GetMapping("/index")
     public String index(Model model,
                         @RequestParam(name="page", defaultValue = "0") int page,
-                        @RequestParam(name="keyword", defaultValue = "") String keyword) {
+                        @RequestParam(name="keyword", defaultValue = "") String keyword,
+                        @RequestParam(name = "categoryId", required = false) Long categoryId) {
 
-        // Recherche des articles avec pagination
-        Page<Article> articles = articleService.searchArticles(keyword, page, 5);
+        // Recherche des articles avec pagination et filtrage
+        Page<Article> articles = articleService.searchArticles(keyword, categoryId, page, 5);
 
         // Transmission des résultats de la recherche à la vue
         model.addAttribute("listArticle", articles);
 
         // Conservation du mot-clé utilisé pour la recherche
         model.addAttribute("keyword", keyword);
+
+        // Transmission de la liste des catégories à la vue
+        model.addAttribute("listCategory", categoryService.getAllCategories());
+
+        // Conservation de la catégorie sélectionnée
+        model.addAttribute("categoryId", categoryId);
 
         // Retour du nom de la vue Thymeleaf
         return "articles";

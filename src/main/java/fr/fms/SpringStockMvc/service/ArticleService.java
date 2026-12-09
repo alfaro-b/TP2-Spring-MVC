@@ -54,16 +54,28 @@ public class ArticleService {
     }
 
     /**
-     * Recherche les articles par mot-clé avec pagination et tri par identifiant dans l'ordre croissant.
+     * Recherche les articles par mot-clé et éventuellement par catégorie,
+     * avec pagination et tri par identifiant dans l'ordre croissant.
      *
      * @param keyword mot-clé recherché dans le nom des articles
+     * @param categoryId identifiant de la catégorie (null si aucun filtre)
      * @param page numéro de la page, à partir de 0
      * @param size nombre d'articles par page
-     * @return page contenant les articles correspondant à la recherche
+     * @return page contenant les articles correspondant aux critères de recherche
      */
-    public Page<Article> searchArticles(String keyword, int page, int size) {
-        return articleRepository.findByNameContains(
-                keyword, PageRequest.of(page, size, Sort.by("id")));
+    public Page<Article> searchArticles(String keyword, Long categoryId, int page, int size) {
+
+        // Définition des paramètres de pagination et de tri
+        PageRequest pageRequest = PageRequest.of(page, size, Sort.by("id"));
+
+        if (categoryId == null) {
+            // Recherche sans filtre par catégorie
+            return articleRepository.findByNameContains(keyword, pageRequest);
+        } else {
+            // Recherche limitée à la catégorie sélectionnée
+            return articleRepository.findByNameContainsAndCategoryId(
+                    keyword, categoryId, pageRequest);
+        }
     }
 
     /**
