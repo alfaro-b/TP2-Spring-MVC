@@ -2,11 +2,11 @@ package fr.fms.SpringStockMvc;
 
 import fr.fms.SpringStockMvc.dao.ArticleRepository;
 import fr.fms.SpringStockMvc.dao.CategoryRepository;
-import fr.fms.SpringStockMvc.entities.Article;
 import fr.fms.SpringStockMvc.entities.Category;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import java.util.List;
 
 
 /**
@@ -84,16 +84,47 @@ public class SpringStockMvcApplication implements CommandLineRunner {
 
 
 		// Création et enregistrement des catégories
-		Category smartphones = categoryRepository.save(
-				new Category(null, "Smartphones"));
-
-		Category tablets = categoryRepository.save(
-				new Category(null, "Tablettes"));
-
-		Category computers = categoryRepository.save(
-				new Category(null, "Ordinateurs"));
+//		Category smartphones = categoryRepository.save(
+//				new Category(null, "Smartphones"));
+//
+//		Category tablets = categoryRepository.save(
+//				new Category(null, "Tablettes"));
+//
+//		Category computers = categoryRepository.save(
+//				new Category(null, "Ordinateurs"));
 
 		// Affichage des catégories enregistrées
-		categoryRepository.findAll().forEach(System.out::println);
+//		categoryRepository.findAll().forEach(System.out::println);
+
+		// Récupération des catégories existantes
+//		Category smartphones = categoryRepository.findById(1L).orElseThrow();
+//		Category tablets = categoryRepository.findById(2L).orElseThrow();
+//		Category computers = categoryRepository.findById(3L).orElseThrow();
+
+		// Association des articles déjà créés à leurs catégories
+		// Association des smartphones à leur catégorie
+//		articleRepository.findAllById(
+//						List.of(1L, 2L, 3L, 5L, 6L, 7L, 8L, 10L, 11L, 12L, 13L, 14L, 18L))
+//				.forEach(article -> {
+//					article.setCategory(smartphones);
+//					articleRepository.save(article);
+//				});
+
+		// Association des tablettes à leur catégorie
+//		articleRepository.findAllById(List.of(9L))
+//				.forEach(article -> {
+//					article.setCategory(tablets);
+//					articleRepository.save(article);
+//				});
+
+		// Association des ordinateurs à leur catégorie
+//		articleRepository.findAllById(List.of(15L, 16L, 17L))
+//				.forEach(article -> {
+//					article.setCategory(computers);
+//					articleRepository.save(article);
+//				});
+
+		// Affichage des articles après association aux catégories
+		articleRepository.findAll().forEach(System.out::println);
 	}
 }
