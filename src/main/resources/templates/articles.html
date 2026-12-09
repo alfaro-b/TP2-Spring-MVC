@@ -26,11 +26,31 @@
                         name="keyword"
                         th:value="${keyword}"
                         class="form-control">
+                        <!-- Conservation de la catégorie sélectionnée lors de la recherche -->
+                        <input type="hidden" name="categoryId" th:value="${categoryId}">
                         <button type="submit" class="btn btn-primary">
                             Rechercher
                         </button>
                     </div>
                 </form>
+            </div>
+
+            <!-- Affichage des catégories cliquables -->
+            <div class="card-body">
+
+                <!-- Lien permettant de supprimer le filtre par catégorie -->
+                <a class="btn btn-outline-primary"
+                   th:href="@{/index(keyword=${keyword})}">
+                    Toutes les catégories
+                </a>
+
+                <!-- Parcours et affichage des catégories -->
+                <a class="btn btn-outline-primary"
+                   th:each="category : ${listCategory}"
+                   th:text="${category.name}"
+                   th:href="@{/index(categoryId=${category.id}, keyword=${keyword})}">
+                </a>
+
             </div>
 
             <div class="card-body">
@@ -72,10 +92,10 @@
                         <li class="page-item"
                             th:each="i : ${#numbers.sequence(0, listArticle.totalPages - 1)}"
                             th:classappend="${i == listArticle.number} ? 'active' : ''">
-                            <!-- Lien vers la page correspondante -->
+                            <!-- Lien conservant le mot-clé et la catégorie sélectionnée -->
                             <a class="page-link"
-                                th:href="@{/index(page=${i}, keyword=${keyword})}"
-                                th:text="${i+1}">
+                               th:href="@{/index(page=${i}, keyword=${keyword}, categoryId=${categoryId})}"
+                               th:text="${i+1}">
                             </a>
                         </li>
                     </ul>
