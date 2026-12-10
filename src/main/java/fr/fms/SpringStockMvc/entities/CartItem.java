@@ -40,5 +40,13 @@ public class CartItem {
         this.quantity++;
     }
 
+    /**
+     * Diminue d'une unité la quantité de l'article.
+     */
+    public void removeQuantity() {
+        if (quantity>=1) {
+            this.quantity--;
+        }
+    }
 
 }
