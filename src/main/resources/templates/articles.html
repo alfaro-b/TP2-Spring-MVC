@@ -76,15 +76,26 @@
                             <td th:text="${article.brand}"></td>
                             <td th:text="${article.price}"></td>
                             <td>
-                                <!-- Formulaire de suppression de l'article -->
-                                <form th:action="@{/delete}" method="post">
-                                    <!-- Paramètres transmis au contrôleur -->
-                                    <input type="hidden" name="id" th:value="${article.id}">
-                                    <input type="hidden" name="page" th:value="${listArticle.number}">
-                                    <input type="hidden" name="keyword" th:value="${keyword}">
-                                    <input type="hidden" name="categoryId" th:value="${categoryId}">
-                                    <button type="submit" class="btn btn-danger">Supprimer</button>
-                                </form>
+                                <div class="d-flex gap-2">
+
+                                    <!-- Lien vers le formulaire de modification -->
+                                    <a class="btn btn-primary"
+                                       th:href="@{/articledetail(id=${article.id})}">
+                                        Modifier
+                                    </a>
+
+                                    <!-- Formulaire de suppression de l'article -->
+                                    <form th:action="@{/delete}" method="post">
+                                        <input type="hidden" name="id" th:value="${article.id}">
+                                        <input type="hidden" name="page" th:value="${listArticle.number}">
+                                        <input type="hidden" name="keyword" th:value="${keyword}">
+                                        <input type="hidden" name="categoryId" th:value="${categoryId}">
+                                        <button type="submit" class="btn btn-danger">
+                                            Supprimer
+                                        </button>
+                                    </form>
+
+                                </div>
                             </td>
                         </tr>
                     </tbody>
