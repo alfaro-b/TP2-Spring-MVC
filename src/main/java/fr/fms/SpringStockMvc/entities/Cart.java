@@ -65,4 +65,24 @@ public class Cart {
         );
     }
 
+    /**
+     * Diminue d'une unité la quantité d'un article dans le panier.
+     * Supprime la ligne si la quantité atteint zéro.
+     *
+     * @param articleId identifiant de l'article concerné
+     */
+    public void decreaseArticleQuantity(Long articleId) {
+        for (CartItem cartItem : cartItemList) {
+            if (cartItem.getArticle().getId().equals(articleId)) {
+                cartItem.removeQuantity();
+
+                if (cartItem.getQuantity() == 0) {
+                    removeArticle(articleId);
+                }
+
+                return;
+            }
+        }
+    }
+
 }
