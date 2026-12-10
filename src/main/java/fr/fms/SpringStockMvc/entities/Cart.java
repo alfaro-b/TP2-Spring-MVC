@@ -54,4 +54,15 @@ public class Cart {
         cartItemList.add(new CartItem(article, 1));
     }
 
+    /**
+     * Supprime entièrement une ligne du panier.
+     *
+     * @param articleId identifiant de l'article à supprimer
+     */
+    public void removeArticle(Long articleId) {
+        cartItemList.removeIf(
+                cartItem -> cartItem.getArticle().getId().equals(articleId)
+        );
+    }
+
 }
