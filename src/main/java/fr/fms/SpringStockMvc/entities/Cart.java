@@ -41,23 +41,17 @@ public class Cart {
      * Sinon, crée une nouvelle ligne dans le panier.
      *
      * @param article article à ajouter au panier
-     * @param quantity quantité supplémentaire à ajouter
-     * @throws IllegalArgumentException si la quantité est négative ou nulle
      */
-    public void addArticle(Article article, int quantity) {
-        if (quantity <= 0) {
-            throw new IllegalArgumentException(
-                    "La quantité doit être strictement positive.");
-        }
+    public void addArticle(Article article) {
 
         for (CartItem cartItem : cartItemList) {
             if (cartItem.getArticle().getId().equals(article.getId())) {
-                cartItem.addQuantity(quantity);
+                cartItem.addQuantity();
                 return;
             }
         }
 
-        cartItemList.add(new CartItem(article, quantity));
+        cartItemList.add(new CartItem(article, 1));
     }
 
 }
