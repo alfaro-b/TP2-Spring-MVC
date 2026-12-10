@@ -85,4 +85,11 @@ public class Cart {
         }
     }
 
+    /**
+     * Vide entièrement le panier en supprimant toutes ses lignes.
+     */
+    public void clear() {
+        cartItemList.clear();
+    }
+
 }
