@@ -78,6 +78,14 @@
                             <td>
                                 <div class="d-flex gap-2">
 
+                                    <!-- Formulaire d'ajout de l'article au panier -->
+                                    <form th:action="@{/cart/add}" method="post">
+                                        <input type="hidden" name="id" th:value="${article.id}">
+                                        <button type="submit" class="btn btn-success">
+                                            Ajouter au panier
+                                        </button>
+                                    </form>
+
                                     <!-- Lien vers le formulaire de modification -->
                                     <a class="btn btn-primary"
                                        th:href="@{/articledetail(id=${article.id})}">
