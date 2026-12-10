@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.util.Optional;
+
 
 /**
  * Contrôleur web permettant de gérer les requêtes HTTP liées aux articles.
@@ -130,11 +132,35 @@ public class ArticleController {
     public String saveArticle(@ModelAttribute("article") @Valid Article article, BindingResult bindingResult) {
         // Retour au formulaire si les données saisies sont invalides
         if(bindingResult.hasErrors()) {
-            return "article";
+            if (article.getId() == null) {
+                return "article";
+            } else {
+                return "articleDetail";
+            }
         }
         // Enregistrement de l'article depuis la couche service
         articleService.saveArticle(article);
         // Redirection vers la liste des articles actualisée
         return "redirect:/index";
     }
+
+    /**
+     * Recherche un article à partir de son identifiant et affiche le formulaire permettant de le modifier.
+     *
+     * @param id identifiant de l'article
+     * @param model modèle permettant de transmettre les données à la vue
+     * @return nom de la vue contenant le formulaire de modification
+     */
+    @GetMapping("/articledetail")
+    public String articleDetail(@RequestParam("id") Long id, Model model) {
+
+        // Recherche de l'article
+        Article article = articleService.getArticleById(id).orElseThrow();
+
+        // Transmission de l'article à la vue
+        model.addAttribute("article", article);
+
+        return "articleDetail";
+    }
+
 }

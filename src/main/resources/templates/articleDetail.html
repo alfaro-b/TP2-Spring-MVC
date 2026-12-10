@@ -1,10 +1,69 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <title>Modification d'un article</title>
 </head>
+
 <body>
-$END$
+
+    <main layout:fragment="content">
+
+        <div class="card border-primary">
+
+            <div class="card-header bg-primary text-white">
+                Article à modifier
+            </div>
+
+            <div class="card-body">
+                <!-- Formulaire de modification d'un article lié à l'objet transmis par le contrôleur -->
+                <form th:action="@{/save}"
+                      th:object="${article}"
+                      method="post">
+
+                    <!-- Conservation de l'identifiant de l'article -->
+                    <input type="hidden" th:field="*{id}">
+
+                    <!-- Conservation de la catégorie de l'article -->
+                    <input type="hidden" th:field="*{category}">
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label">
+                            Nom
+                        </label>
+                        <!-- Liaison du champ de saisie à la propriété name de l'objet Article -->
+                        <input type="text" class="form-control" th:field="*{name}" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{name}"> </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="brand" class="form-label">
+                            Marque
+                        </label>
+                        <input type="text" class="form-control" th:field="*{brand}" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{brand}"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="price" class="form-label">
+                            Prix
+                        </label>
+                        <input type="number" step="0.01" class="form-control" th:field="*{price}" th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{price}"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Enregistrer
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
 </body>
+
 </html>
