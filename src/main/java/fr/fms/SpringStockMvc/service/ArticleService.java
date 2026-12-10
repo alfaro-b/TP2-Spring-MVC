@@ -8,6 +8,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Service contenant les traitements métier liés aux articles.
@@ -94,6 +95,16 @@ public class ArticleService {
      */
     public void saveArticle(Article article) {
         articleRepository.save(article);
+    }
+
+    /**
+     * Recherche un article à partir de son identifiant.
+     *
+     * @param id identifiant de l'article
+     * @return Optional contenant l'article si celui-ci existe
+     */
+    public Optional<Article> getArticleById(Long id) {
+        return articleRepository.findById(id);
     }
 
 }
