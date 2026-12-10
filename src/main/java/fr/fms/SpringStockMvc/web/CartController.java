@@ -1,9 +1,14 @@
 package fr.fms.SpringStockMvc.web;
 
+import fr.fms.SpringStockMvc.entities.Article;
 import fr.fms.SpringStockMvc.entities.Cart;
 import fr.fms.SpringStockMvc.service.ArticleService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.Optional;
 
 
 @Controller
@@ -53,4 +58,34 @@ public class CartController {
         // Retourne le panier existant ou nouvellement créé
         return cart;
     }
+
+    /**
+     * Ajoute un article au panier associé à la session.
+     * Si l'article est déjà présent, augmente sa quantité d'une unité.
+     *
+     * @param id identifiant de l'article à ajouter
+     * @param session session HTTP de l'utilisateur
+     * @return redirection vers la liste des articles
+     */
+    @PostMapping("/cart/add")
+    public String addArticleToCart(@RequestParam("id") Long id,
+                                   HttpSession session) {
+
+        // Recherche de l'article en base de données
+        Optional<Article> article = articleService.getArticleById(id);
+
+        // Vérifie que l'article existe
+        if (article.isPresent()) {
+
+            // Récupère ou initialise le panier de la session
+            Cart cart = getCart(session);
+
+            // Extrait l'article de l'Optional et l'ajoute au panier
+            cart.addArticle(article.get());
+        }
+
+        // Redirige vers la liste des articles
+        return "redirect:/index";
+    }
+
 }
