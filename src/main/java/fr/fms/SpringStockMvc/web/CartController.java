@@ -1,10 +1,12 @@
 package fr.fms.SpringStockMvc.web;
 
+import org.springframework.ui.Model;
 import fr.fms.SpringStockMvc.entities.Article;
 import fr.fms.SpringStockMvc.entities.Cart;
 import fr.fms.SpringStockMvc.service.ArticleService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -86,6 +88,26 @@ public class CartController {
 
         // Redirige vers la liste des articles
         return "redirect:/index";
+    }
+
+    /**
+     * Affiche le contenu du panier associé à la session.
+     *
+     * @param model modèle permettant de transmettre les données à la vue
+     * @param session session HTTP de l'utilisateur
+     * @return nom de la vue contenant le panier
+     */
+    @GetMapping("/cart")
+    public String displayCart(Model model, HttpSession session) {
+
+        // Récupère ou initialise le panier de la session
+        Cart cart = getCart(session);
+
+        // Transmet le panier à la vue Thymeleaf
+        model.addAttribute("cart", cart);
+
+        // Retourne le nom de la vue Thymeleaf
+        return "cart";
     }
 
 }

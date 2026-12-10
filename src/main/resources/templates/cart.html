@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Mon panier</title>
+</head>
+
+<body>
+<main layout:fragment="content">
+    <div class="container mt-4">
+
+        <div class="card border-primary">
+
+            <div class="card-header bg-primary text-white">
+                Mon panier
+            </div>
+
+            <div class="card-body">
+                <table class="table table-striped table-hover">
+                    <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Marque</th>
+                        <th>Prix</th>
+                        <th>Quantité</th>
+                        <th>Sous-total</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <!-- Parcours des lignes du panier transmis par le contrôleur -->
+                    <tr th:each="cartItem : ${cart.cartItemList}">
+                        <!-- Affichage des propriétés de l'article -->
+                        <td th:text="${cartItem.article.name}"></td>
+                        <td th:text="${cartItem.article.brand}"></td>
+                        <td th:text="${cartItem.article.price}"></td>
+                        <!-- Affichage de la quantité et du sous-total -->
+                        <td th:text="${cartItem.quantity}"></td>
+                        <td th:text="${cartItem.subTotal}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Affichage du montant total du panier -->
+            <div class="card-body">
+                <strong>
+                    Total du panier :
+                    <span th:text="${cart.total}"></span> €
+                </strong>
+            </div>
+
+        </div>
+    </div>
+</main>
+</body>
+</html>
