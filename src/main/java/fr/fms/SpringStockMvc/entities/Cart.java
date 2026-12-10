@@ -34,4 +34,30 @@ public class Cart {
         }
         return total;
     }
+
+    /**
+     * Ajoute un article au panier.
+     * Si l'article est déjà présent, augmente sa quantité.
+     * Sinon, crée une nouvelle ligne dans le panier.
+     *
+     * @param article article à ajouter au panier
+     * @param quantity quantité supplémentaire à ajouter
+     * @throws IllegalArgumentException si la quantité est négative ou nulle
+     */
+    public void addArticle(Article article, int quantity) {
+        if (quantity <= 0) {
+            throw new IllegalArgumentException(
+                    "La quantité doit être strictement positive.");
+        }
+
+        for (CartItem cartItem : cartItemList) {
+            if (cartItem.getArticle().getId().equals(article.getId())) {
+                cartItem.addQuantity(quantity);
+                return;
+            }
+        }
+
+        cartItemList.add(new CartItem(article, quantity));
+    }
+
 }
