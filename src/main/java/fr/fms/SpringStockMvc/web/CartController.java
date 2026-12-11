@@ -110,4 +110,41 @@ public class CartController {
         return "cart";
     }
 
+    /**
+     * Augmente d'une unité la quantité d'un article dans le panier.
+     *
+     * @param id identifiant de l'article
+     * @param session session HTTP de l'utilisateur
+     * @return redirection vers le panier
+     */
+    @PostMapping("/cart/increase")
+    public String increaseQuantity(@RequestParam("id") Long id,
+                                   HttpSession session) {
+
+        Optional<Article> article = articleService.getArticleById(id);
+
+        if (article.isPresent()) {
+            Cart cart = getCart(session);
+            cart.addArticle(article.get());
+        }
+
+        return "redirect:/cart";
+    }
+
+    /**
+     * Diminue d'une unité la quantité d'un article dans le panier.
+     *
+     * @param id identifiant de l'article
+     * @param session session HTTP de l'utilisateur
+     * @return redirection vers le panier
+     */
+    @PostMapping("/cart/decrease")
+    public String decreaseQuantity(@RequestParam("id") Long id, HttpSession session) {
+
+        Cart cart = getCart(session);
+        cart.decreaseArticleQuantity(id);
+
+        return "redirect:/cart";
+    }
+
 }

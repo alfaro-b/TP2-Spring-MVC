@@ -36,7 +36,32 @@
                         <td th:text="${cartItem.article.brand}"></td>
                         <td th:text="${cartItem.article.price}"></td>
                         <!-- Affichage de la quantité et du sous-total -->
-                        <td th:text="${cartItem.quantity}"></td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+
+                                <!-- Diminution de la quantité -->
+                                <form th:action="@{/cart/decrease}" method="post">
+                                    <input type="hidden" name="id"
+                                           th:value="${cartItem.article.id}">
+                                    <button type="submit" class="btn btn-outline-primary btn-sm">
+                                        -
+                                    </button>
+                                </form>
+
+                                <!-- Affichage de la quantité -->
+                                <span th:text="${cartItem.quantity}"></span>
+
+                                <!-- Augmentation de la quantité -->
+                                <form th:action="@{/cart/increase}" method="post">
+                                    <input type="hidden" name="id"
+                                           th:value="${cartItem.article.id}">
+                                    <button type="submit" class="btn btn-outline-primary btn-sm">
+                                        +
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
                         <td th:text="${cartItem.subTotal}"></td>
                     </tr>
                     </tbody>
