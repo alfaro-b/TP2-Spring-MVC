@@ -147,4 +147,24 @@ public class CartController {
         return "redirect:/cart";
     }
 
+    /**
+     * Supprime entièrement une ligne du panier.
+     *
+     * @param id identifiant de l'article à supprimer
+     * @param session session HTTP de l'utilisateur
+     * @return redirection vers le panier
+     */
+    @PostMapping("/cart/remove")
+    public String removeArticleFromCart(@RequestParam("id") Long id,
+                                        HttpSession session) {
+
+        // Récupère le panier de la session
+        Cart cart = getCart(session);
+
+        // Supprime la ligne correspondant à l'article
+        cart.removeArticle(id);
+
+        return "redirect:/cart";
+    }
+
 }
